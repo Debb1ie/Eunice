@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eunice — Learn Computing, Free.</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{--bg:#f7f5f0;--bg2:#eeeae2;--bg3:#ffffff;--ink:#1a1814;--ink2:#4a4742;--ink3:#9a958e;--line:#ddd9d0;--nav-bg:rgba(247,245,240,0.95);--green:#2d6a4f;--g-soft:#e8f4ef;--g-mid:#52b788;--amber:#b5541a;--a-soft:#fdf0e8;--blue:#1d3557;--b-soft:#e8eef6;--b-mid:#457b9d;--lilac:#5c4a7a;--l-soft:#f0ecf8;--sh:0 2px 16px rgba(0,0,0,0.07);--shl:0 8px 32px rgba(0,0,0,0.10)}
+[data-theme="dark"]{--bg:#111210;--bg2:#1a1917;--bg3:#222120;--ink:#e8e4dc;--ink2:#b0ab9f;--ink3:#6b655c;--line:#2e2c29;--nav-bg:rgba(17,18,16,0.95);--green:#74c69d;--g-soft:rgba(116,198,157,0.12);--g-mid:#74c69d;--amber:#f4a261;--a-soft:rgba(244,162,97,0.12);--blue:#90b4ce;--b-soft:rgba(144,180,206,0.12);--b-mid:#90b4ce;--lilac:#b8a0d4;--l-soft:rgba(184,160,212,0.12);--sh:0 2px 16px rgba(0,0,0,0.4);--shl:0 8px 40px rgba(0,0,0,0.5)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;padding:0 1.5rem;gap:0;transition:background .25s,border-color .25s}
+.logo{display:flex;align-items:center;gap:8px;margin-right:1.5rem;flex-shrink:0;cursor:pointer}
+.logo-mark{width:28px;height:28px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .25s;flex-shrink:0}
+.logo-text{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;color:var(--ink);transition:color .25s;white-space:nowrap}
+.nav-tabs{display:flex;align-items:center;gap:0;list-style:none;flex:1;border-left:1px solid var(--line);height:100%;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tabs li{height:100%;flex-shrink:0}
+.nav-tabs button{height:100%;padding:0 1rem;font-family:'DM Sans',sans-serif;font-size:0.81rem;font-weight:500;color:var(--ink3);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.nav-tabs button:hover{color:var(--ink)}
+.nav-tabs button.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:.6rem;margin-left:auto;flex-shrink:0}
+.free-badge{font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--green);background:var(--g-soft);padding:3px 9px;border-radius:20px;transition:background .25s,color .25s;white-space:nowrap}
+.theme-btn{width:34px;height:34px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .15s;flex-shrink:0}
+.theme-btn:hover{background:var(--bg3)}
+.ham{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:6px;flex-shrink:0}
+.ham span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:all .2s}
+.mobile-nav{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;background:var(--bg3);border-bottom:1px solid var(--line);padding:.8rem 1rem;flex-direction:column;gap:2px}
+.mobile-nav.open{display:flex}
+.mobile-nav button{width:100%;padding:.65rem .8rem;text-align:left;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;color:var(--ink2);background:none;border:none;border-radius:6px;cursor:pointer;transition:background .12s,color .12s}
+.mobile-nav button:hover,.mobile-nav button.mnav-active{background:var(--bg2);color:var(--ink)}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+.padded{padding-top:56px}
+
+/* HERO */
+.hero{max-width:740px;margin:0 auto;padding:6rem 1.5rem 3.5rem;text-align:center}
+.hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem;display:block}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:500;line-height:1.18;letter-spacing:-.02em;margin-bottom:1.1rem}
+.hero h1 i{font-style:italic;color:var(--green)}
+.hero-sub{font-size:1rem;color:var(--ink2);max-width:480px;margin:0 auto 2.2rem;font-weight:300;line-height:1.75}
+.hero-btns{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.6rem 1.3rem;font-size:.82rem;font-weight:500;font-family:'DM Sans',sans-serif;border-radius:6px;cursor:pointer;transition:all .15s;border:none}
+.btn-dark{background:var(--ink);color:var(--bg)}.btn-dark:hover{opacity:.85;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn-outline:hover{border-color:var(--ink)}
+.tracks-pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2.5rem}
+.tp{font-size:.75rem;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink2);cursor:pointer;transition:all .15s;background:var(--bg3)}
+.tp:hover{border-color:var(--ink);color:var(--ink)}
+.divider{height:1px;background:var(--line);max-width:1080px;margin:0 auto}
+.tracks-section{max-width:1080px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.sh-label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.sh-title{font-family:'Lora',serif;font-size:1.5rem;font-weight:500;letter-spacing:-.01em;margin-bottom:1.4rem}
+.sh-title i{font-style:italic}
+.tracks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}
+.track-card{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:1.4rem;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.track-card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.tc-bar{height:3px;border-radius:2px;margin-bottom:1rem}
+.tc-pill{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:.7rem}
+.tc-name{font-family:'Lora',serif;font-size:1rem;font-weight:500;margin-bottom:.4rem;line-height:1.25}
+.tc-desc{font-size:.77rem;color:var(--ink3);line-height:1.55;font-weight:300;margin-bottom:1rem}
+.tc-meta{font-size:.7rem;color:var(--ink3);display:flex;gap:.8rem;border-top:1px solid var(--line);padding-top:.8rem}
+
+/* ROADMAP */
+.roadmap-page{max-width:860px;margin:0 auto;padding:4rem 1.5rem 5rem}
+.road-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:2.5rem;overflow-x:auto;scrollbar-width:none}
+.road-tabs::-webkit-scrollbar{display:none}
+.rtab{padding:.65rem 1.1rem;font-size:.8rem;font-weight:500;color:var(--ink3);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:color .15s}
+.rtab.active{color:var(--ink);border-bottom-color:var(--ink)}.rtab:hover{color:var(--ink)}
+.rm-pane{display:none}.rm-pane.active{display:block}
+.roadmap{position:relative}
+.roadmap::before{content:'';position:absolute;left:18px;top:28px;bottom:12px;width:1px;background:var(--line);z-index:0}
+.rm-phase{margin-bottom:2rem}
+.rm-phase-label{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:0 0 .8rem 3rem}
+.rm-item{display:flex;gap:1rem;align-items:flex-start;padding:.5rem 0;position:relative;z-index:1}
+.rm-dot{width:36px;height:36px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink2);transition:all .15s}
+.rm-item:hover .rm-dot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rm-item.core .rm-dot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rm-body{flex:1;padding-top:.45rem}
+.rm-title{font-size:.88rem;font-weight:500;margin-bottom:.2rem}
+.rm-desc{font-size:.76rem;color:var(--ink3);line-height:1.55;font-weight:300}
+.rm-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
+.rm-tag{font-size:.6rem;font-weight:500;padding:2px 7px;border-radius:3px;background:var(--bg2);color:var(--ink2)}
+.rm-tag.g{background:var(--g-soft);color:var(--green)}.rm-tag.b{background:var(--b-soft);color:var(--blue)}.rm-tag.a{background:var(--a-soft);color:var(--amber)}.rm-tag.l{background:var(--l-soft);color:var(--lilac)}
+
+/* CONTENTS */
+.contents-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 56px)}
+.contents-sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;border-right:1px solid var(--line);padding:1.5rem 0;background:var(--bg3);transition:background .25s}
+.contents-sidebar::-webkit-scrollbar{width:3px}
+.cs-sec{font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:.3rem 1.2rem;margin-top:1rem}
+.cs-item{display:block;width:100%;padding:.5rem 1.2rem;font-size:.78rem;color:var(--ink2);background:none;border:none;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif;border-left:2px solid transparent;transition:all .12s;line-height:1.35}
+.cs-item:hover{color:var(--ink);background:var(--bg2)}
+.cs-item.active{color:var(--ink);border-left-color:var(--ink);background:var(--bg2);font-weight:500}
+.contents-main{padding:3rem 2.5rem 5rem;max-width:780px}
+.topic-level{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:.7rem}
+.topic-header h2{font-family:'Lora',serif;font-size:1.8rem;font-weight:500;letter-spacing:-.015em;line-height:1.2;margin-bottom:.5rem}
+.topic-header p{font-size:.9rem;color:var(--ink2);font-weight:300;line-height:1.7}
+.lesson-list{margin-top:1.5rem}
+.lesson-item{display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;border-radius:7px;margin-bottom:.4rem;cursor:pointer;border:1px solid transparent;transition:all .12s}
+.lesson-item:hover{background:var(--bg2);border-color:var(--line)}
+.lesson-item.active-lesson{background:var(--bg2);border-color:var(--ink)}
+.li-num{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;color:var(--ink3);font-family:'DM Mono',monospace}
+.lesson-item.active-lesson .li-num{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.li-info{flex:1}.li-name{font-size:.85rem;font-weight:500}.li-type{font-size:.7rem;color:var(--ink3)}
+.li-badge{font-size:.6rem;font-weight:600;padding:2px 7px;border-radius:20px;background:var(--bg2);color:var(--ink3)}
+
+/* LECTURE */
+.lecture-layout{display:grid;grid-template-columns:1fr 280px;gap:0;min-height:calc(100vh - 56px)}
+.lecture-main{padding:3rem 2.5rem 5rem;max-width:700px}
+.lecture-crumb{font-size:.72rem;color:var(--ink3);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+.lecture-crumb .crumb-link{cursor:pointer;transition:color .12s}.lecture-crumb .crumb-link:hover{color:var(--ink)}
+.lecture-crumb .crumb-cur{color:var(--ink);font-weight:500}
+.lecture-title{font-family:'Lora',serif;font-size:1.9rem;font-weight:500;letter-spacing:-.02em;margin-bottom:.5rem;line-height:1.2}
+.lecture-meta{display:flex;gap:1rem;font-size:.72rem;color:var(--ink3);margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lecture-body h3{font-family:'Lora',serif;font-size:1.15rem;font-weight:500;margin:1.8rem 0 .6rem}
+.lecture-body p{font-size:.88rem;color:var(--ink2);line-height:1.8;margin-bottom:1rem;font-weight:300}
+.lecture-body ul{padding-left:1.2rem;margin-bottom:1rem}
+.lecture-body li{font-size:.85rem;color:var(--ink2);line-height:1.7;margin-bottom:.3rem;font-weight:300}
+.code-block{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.4rem;margin:1.2rem 0;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--ink);line-height:1.7;overflow-x:auto}
+.kw{color:var(--green)}.cm{color:var(--ink3);font-style:italic}.st{color:var(--amber)}
+.callout{background:var(--g-soft);border-left:3px solid var(--g-mid);border-radius:0 6px 6px 0;padding:1rem 1.2rem;margin:1.2rem 0}
+.callout p{font-size:.83rem;color:var(--ink);margin:0;font-weight:400}
+.lecture-nav{display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);gap:.5rem;flex-wrap:wrap}
+.lecture-nav-btn{font-size:.78rem;font-weight:500;color:var(--ink2);background:none;border:1px solid var(--line);border-radius:6px;padding:.5rem 1rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
+.lecture-nav-btn:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
+.lecture-nav-btn:disabled{opacity:.3;cursor:default}
+.lecture-sidebar{border-left:1px solid var(--line);padding:1.5rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;background:var(--bg3)}
+.lecture-sidebar::-webkit-scrollbar{width:3px}
+.lsb-title{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem}
+.lsb-item{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:5px;font-size:.78rem;color:var(--ink2);cursor:pointer;transition:background .1s;margin-bottom:2px}
+.lsb-item:hover{background:var(--bg2);color:var(--ink)}.lsb-item.cur{background:var(--bg2);color:var(--ink);font-weight:500}
+.lsb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--line)}
+.lsb-item.cur .lsb-dot,.lsb-item.done .lsb-dot{background:var(--g-mid)}
+.prog-wrap{margin-bottom:1.5rem}.prog-label{font-size:.68rem;color:var(--ink3);margin-bottom:.4rem;display:flex;justify-content:space-between}
+.prog-bar{height:4px;background:var(--bg2);border-radius:10px;overflow:hidden}.prog-fill{height:100%;background:var(--g-mid);border-radius:10px;transition:width .4s ease}
+
+/* QUIZ */
+.quiz-page{max-width:620px;margin:0 auto;padding:4rem 1.5rem 5rem}
+.qts{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.qts-btn{padding:.45rem 1rem;font-size:.78rem;font-weight:500;border-radius:20px;border:1px solid var(--line);background:var(--bg3);color:var(--ink2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
+.qts-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}.qts-btn:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+.quiz-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:2rem;box-shadow:var(--sh)}
+.qp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.qp-nums{font-size:.78rem;color:var(--ink3);font-family:'DM Mono',monospace}
+.qp-bar{flex:1;height:3px;background:var(--bg2);border-radius:10px;margin:0 1rem;overflow:hidden}.qp-fill{height:100%;background:var(--g-mid);border-radius:10px;transition:width .3s}
+.quiz-q{font-size:.98rem;font-weight:500;line-height:1.55;margin-bottom:1.5rem}
+.quiz-opts{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{padding:.75rem 1rem;border-radius:7px;border:1px solid var(--line);font-size:.85rem;cursor:pointer;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;text-align:left;transition:all .12s}
+.quiz-opt:hover:not(:disabled){border-color:var(--ink);background:var(--bg2)}
+.quiz-opt.correct{border-color:var(--g-mid);background:var(--g-soft);color:var(--green)}
+.quiz-opt.wrong{border-color:#e07070;background:rgba(220,80,80,0.08);color:#c04040}
+.quiz-fb{margin-top:1rem;padding:.8rem 1rem;border-radius:6px;font-size:.82rem;line-height:1.5;display:none}
+.quiz-fb.show{display:block}.quiz-fb.ok{background:var(--g-soft);color:var(--green)}.quiz-fb.no{background:rgba(220,80,80,.08);color:#c04040}
+.quiz-next{margin-top:1.2rem;width:100%;padding:.7rem;background:var(--ink);color:var(--bg);border:none;border-radius:7px;font-size:.85rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;display:none;transition:opacity .15s}
+.quiz-next.show{display:block}.quiz-next:hover{opacity:.85}
+.quiz-result{text-align:center;padding:2.5rem 1.5rem}
+.qr-score{font-family:'Lora',serif;font-size:3rem;font-weight:500;color:var(--green);margin-bottom:.4rem}
+.qr-msg{font-size:1rem;color:var(--ink2);margin-bottom:1.5rem;font-weight:300}
+
+/* RESOURCES */
+.resources-page{max-width:1000px;margin:0 auto;padding:4rem 1.5rem 5rem}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.9rem;margin-top:2rem}
+.res-card{border:1px solid var(--line);border-radius:8px;padding:1.3rem;background:var(--bg3);transition:box-shadow .15s}
+.res-card:hover{box-shadow:var(--sh)}
+.res-type{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.res-name{font-size:.85rem;font-weight:500;margin-bottom:.3rem;line-height:1.3}
+.res-desc{font-size:.75rem;color:var(--ink3);line-height:1.55;font-weight:300}
+.res-link{display:inline-block;margin-top:.7rem;font-size:.73rem;font-weight:500;color:var(--green);border-bottom:1px solid transparent;transition:border-color .15s}
+.res-link:hover{border-bottom-color:var(--green)}
+
+/* FOOTER */
+.site-footer{border-top:1px solid var(--line);padding:2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1080px;margin:0 auto}
+.sf-copy{font-size:.72rem;color:var(--ink3)}
+.sf-links{display:flex;gap:1.2rem}
+.sf-links button{font-size:.75rem;color:var(--ink3);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .12s}
+.sf-links button:hover{color:var(--ink)}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+.fd1{transition-delay:.05s}.fd2{transition-delay:.1s}.fd3{transition-delay:.15s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .contents-layout{grid-template-columns:1fr}
+  .contents-sidebar{position:relative;top:0;height:auto;border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:.8rem}
+  .cs-sec{display:none}
+  .cs-item{width:auto;padding:.35rem .8rem;border:1px solid var(--line);border-left:none;border-radius:20px;font-size:.73rem}
+  .cs-item.active{background:var(--ink);color:var(--bg);border-color:var(--ink);border-left:none}
+  .lecture-layout{grid-template-columns:1fr}
+  .lecture-sidebar{display:none}
+}
+@media(max-width:640px){
+  .nav-tabs{display:none}.ham{display:flex}
+  .hero{padding:4.5rem 1.2rem 2.5rem}
+  .contents-main,.lecture-main{padding:2rem 1.2rem 4rem}
+  .quiz-page,.roadmap-page,.resources-page{padding:2.5rem 1.2rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-mark">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="3.2" fill="#f7f5f0"/>
+        <path d="M9 2.5v2.5M9 13v2.5M2.5 9H5M13 9h2.5" stroke="#f7f5f0" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="9" cy="9" r="6.2" stroke="#f7f5f0" stroke-width="1" opacity="0.35"/>
+      </svg>
+    </div>
+    <span class="logo-text">eunice</span>
+  </div>
+  <ul class="nav-tabs">
+    <li><button id="tab-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="tab-roadmap" onclick="showPage('roadmap')">Roadmaps</button></li>
+    <li><button id="tab-contents" onclick="showPage('contents')">Contents</button></li>
+    <li><button id="tab-lecture" onclick="showPage('lecture')">Lecture</button></li>
+    <li><button id="tab-quiz" onclick="showPage('quiz')">Quiz</button></li>
+    <li><button id="tab-resources" onclick="showPage('resources')">Resources</button></li>
+  </ul>
+  <div class="nav-right">
+    <span class="free-badge">100% free</span>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <div class="ham" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobileNav()">Home</button>
+  <button onclick="showPage('roadmap');closeMobileNav()">Roadmaps</button>
+  <button onclick="showPage('contents');closeMobileNav()">Contents</button>
+  <button onclick="showPage('lecture');closeMobileNav()">Lecture</button>
+  <button onclick="showPage('quiz');closeMobileNav()">Quiz</button>
+  <button onclick="showPage('resources');closeMobileNav()">Resources</button>
+</div>
+
+<!-- HOME -->
+<div class="page active padded" id="page-home">
+  <div class="hero fade">
+    <span class="hero-eyebrow">Open Learning Platform</span>
+    <h1>Every skill you need<br>to build <i>real software</i></h1>
+    <p class="hero-sub">Structured roadmaps, curated lectures, and quizzes for IT and Computer Science — from first principles to doctoral-level research. No cost, no gates.</p>
+    <div class="hero-btns">
+      <button class="btn btn-dark" onclick="showPage('roadmap')">Explore roadmaps</button>
+      <button class="btn btn-outline" onclick="showPage('lecture')">Start a lecture</button>
+    </div>
+    <div class="tracks-pills">
+      <div class="tp" onclick="openTrack('se')">Software Engineering</div>
+      <div class="tp" onclick="openTrack('int')">Systems Integration</div>
+      <div class="tp" onclick="openTrack('cloud')">Cloud & DevOps</div>
+      <div class="tp" onclick="openTrack('ai')">AI & Machine Learning</div>
+      <div class="tp" onclick="openTrack('sec')">Security</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="tracks-section">
+    <div class="sh-label">Learning Tracks</div>
+    <div class="sh-title">Choose your <i>path</i></div>
+    <div class="tracks-grid">
+      <div class="track-card fade fd1" onclick="openTrack('se')">
+        <div class="tc-bar" style="background:var(--g-mid)"></div>
+        <div class="tc-pill" style="background:var(--g-soft);color:var(--green)">Engineering</div>
+        <div class="tc-name">Software Engineering</div>
+        <div class="tc-desc">Algorithms, system design, distributed systems, API architecture — the complete software lifecycle.</div>
+        <div class="tc-meta"><span>36 topics</span><span>Beginner → PhD</span></div>
+      </div>
+      <div class="track-card fade fd2" onclick="openTrack('int')">
+        <div class="tc-bar" style="background:#e08d5a"></div>
+        <div class="tc-pill" style="background:var(--a-soft);color:var(--amber)">Integration</div>
+        <div class="tc-name">Systems Integration</div>
+        <div class="tc-desc">Enterprise patterns, microservices, Kafka, API gateways, ERP — bridging heterogeneous systems.</div>
+        <div class="tc-meta"><span>28 topics</span><span>Intermediate → PhD</span></div>
+      </div>
+      <div class="track-card fade fd1" onclick="openTrack('cloud')">
+        <div class="tc-bar" style="background:var(--b-mid)"></div>
+        <div class="tc-pill" style="background:var(--b-soft);color:var(--blue)">Infrastructure</div>
+        <div class="tc-name">Cloud & DevOps</div>
+        <div class="tc-desc">Docker, Kubernetes, Terraform, CI/CD, SRE, and platform engineering at scale.</div>
+        <div class="tc-meta"><span>30 topics</span><span>Beginner → Advanced</span></div>
+      </div>
+      <div class="track-card fade fd2" onclick="openTrack('ai')">
+        <div class="tc-bar" style="background:var(--lilac)"></div>
+        <div class="tc-pill" style="background:var(--l-soft);color:var(--lilac)">Intelligence</div>
+        <div class="tc-name">AI & Machine Learning</div>
+        <div class="tc-desc">Linear algebra through transformers, NLP, MLOps, and PhD-level learning theory.</div>
+        <div class="tc-meta"><span>32 topics</span><span>Beginner → PhD</span></div>
+      </div>
+      <div class="track-card fade fd3" onclick="openTrack('sec')">
+        <div class="tc-bar" style="background:#c0402a"></div>
+        <div class="tc-pill" style="background:rgba(192,64,42,0.1);color:#c0402a">Security</div>
+        <div class="tc-name">Cybersecurity</div>
+        <div class="tc-desc">AppSec, zero trust, cryptography, DevSecOps — building systems that resist attack.</div>
+        <div class="tc-meta"><span>22 topics</span><span>Intermediate → Advanced</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="page padded" id="page-roadmap">
+  <div class="roadmap-page">
+    <div class="sh-label">Step-by-step</div>
+    <div class="sh-title">Learn in the <i>right order</i></div>
+    <p style="font-size:.85rem;color:var(--ink3);font-weight:300;margin-bottom:2rem">Each topic builds on the last. Follow the sequence and nothing will catch you off guard.</p>
+    <div class="road-tabs">
+      <button class="rtab active" onclick="switchRm('se',this)">Software Engineering</button>
+      <button class="rtab" onclick="switchRm('int',this)">Systems Integration</button>
+      <button class="rtab" onclick="switchRm('cloud',this)">Cloud & DevOps</button>
+      <button class="rtab" onclick="switchRm('ai',this)">AI & ML</button>
+      <button class="rtab" onclick="switchRm('sec',this)">Security</button>
+    </div>
+    <div class="rm-pane active" id="rmp-se">
+      <div class="roadmap">
+        <div class="rm-phase"><div class="rm-phase-label">Phase 1 — Foundations</div>
+          <div class="rm-item core"><div class="rm-dot">1</div><div class="rm-body"><div class="rm-title">Programming Fundamentals</div><div class="rm-desc">Variables, control flow, functions, recursion. Python or Java as primary language.</div><div class="rm-tags"><span class="rm-tag g">Python</span><span class="rm-tag g">Java</span><span class="rm-tag">Functions</span><span class="rm-tag">Loops</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">2</div><div class="rm-body"><div class="rm-title">Data Structures</div><div class="rm-desc">Arrays, linked lists, stacks, queues, hash maps, trees, heaps, graphs with complexity analysis.</div><div class="rm-tags"><span class="rm-tag g">Arrays</span><span class="rm-tag g">Trees</span><span class="rm-tag g">Graphs</span><span class="rm-tag">Big-O</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">3</div><div class="rm-body"><div class="rm-title">Algorithms</div><div class="rm-desc">Sorting, searching, dynamic programming, greedy, backtracking, BFS/DFS.</div><div class="rm-tags"><span class="rm-tag g">Sorting</span><span class="rm-tag g">DP</span><span class="rm-tag">BFS/DFS</span><span class="rm-tag">Greedy</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">4</div><div class="rm-body"><div class="rm-title">Discrete Mathematics</div><div class="rm-desc">Set theory, combinatorics, graph theory, boolean algebra, logic and proofs.</div><div class="rm-tags"><span class="rm-tag">Logic</span><span class="rm-tag">Set Theory</span><span class="rm-tag">Proofs</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">5</div><div class="rm-body"><div class="rm-title">Computer Architecture & OS</div><div class="rm-desc">CPU pipeline, memory hierarchy, processes, threads, virtual memory, file systems.</div><div class="rm-tags"><span class="rm-tag">CPU</span><span class="rm-tag">Memory</span><span class="rm-tag">Linux</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 2 — Core Engineering</div>
+          <div class="rm-item core"><div class="rm-dot">6</div><div class="rm-body"><div class="rm-title">Design Patterns & SOLID</div><div class="rm-desc">GoF patterns, SOLID principles, clean architecture, anti-patterns to avoid.</div><div class="rm-tags"><span class="rm-tag g">SOLID</span><span class="rm-tag g">GoF Patterns</span><span class="rm-tag">OOP</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">7</div><div class="rm-body"><div class="rm-title">Databases — SQL & NoSQL</div><div class="rm-desc">Relational modeling, SQL, transactions, ACID, MongoDB, Redis, Cassandra.</div><div class="rm-tags"><span class="rm-tag g">SQL</span><span class="rm-tag b">MongoDB</span><span class="rm-tag b">Redis</span><span class="rm-tag">ACID</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">8</div><div class="rm-body"><div class="rm-title">Computer Networks</div><div class="rm-desc">OSI layers, TCP/IP, HTTP/1.1/2/3, TLS, DNS, WebSockets, load balancers.</div><div class="rm-tags"><span class="rm-tag g">TCP/IP</span><span class="rm-tag g">HTTP</span><span class="rm-tag">DNS</span><span class="rm-tag">TLS</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">9</div><div class="rm-body"><div class="rm-title">Testing & Quality Engineering</div><div class="rm-desc">Unit, integration, end-to-end testing, TDD, property-based testing.</div><div class="rm-tags"><span class="rm-tag g">TDD</span><span class="rm-tag">Jest</span><span class="rm-tag">Cypress</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">10</div><div class="rm-body"><div class="rm-title">API Design</div><div class="rm-desc">REST, OpenAPI 3.0, GraphQL, gRPC — interfaces other developers love using.</div><div class="rm-tags"><span class="rm-tag b">REST</span><span class="rm-tag b">GraphQL</span><span class="rm-tag b">gRPC</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 3 — Advanced Systems</div>
+          <div class="rm-item"><div class="rm-dot">11</div><div class="rm-body"><div class="rm-title">Distributed Systems Theory</div><div class="rm-desc">CAP theorem, consistency models, Raft, Paxos, designing for fault tolerance.</div><div class="rm-tags"><span class="rm-tag a">CAP</span><span class="rm-tag a">Raft</span><span class="rm-tag a">Paxos</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">12</div><div class="rm-body"><div class="rm-title">System Design at Scale</div><div class="rm-desc">Capacity estimation, sharding, caching layers, CDN, designing for millions.</div><div class="rm-tags"><span class="rm-tag a">Sharding</span><span class="rm-tag a">Caching</span><span class="rm-tag">CDN</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">13</div><div class="rm-body"><div class="rm-title">Concurrency & Async Programming</div><div class="rm-desc">Threads, locks, async/await, actors, lock-free data structures, event loops.</div><div class="rm-tags"><span class="rm-tag">Threads</span><span class="rm-tag">Async</span><span class="rm-tag">Actors</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 4 — PhD Research Level</div>
+          <div class="rm-item"><div class="rm-dot">14</div><div class="rm-body"><div class="rm-title">Theory of Computation</div><div class="rm-desc">Automata, Turing machines, decidability, NP-completeness — limits of what algorithms can do.</div><div class="rm-tags"><span class="rm-tag l">Turing</span><span class="rm-tag l">NP-Complete</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">15</div><div class="rm-body"><div class="rm-title">Formal Methods & Verification</div><div class="rm-desc">TLA+, Coq, Hoare logic, model checking — mathematically proving software correct.</div><div class="rm-tags"><span class="rm-tag l">TLA+</span><span class="rm-tag l">Coq</span><span class="rm-tag l">Hoare Logic</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">16</div><div class="rm-body"><div class="rm-title">Programming Language Theory</div><div class="rm-desc">Lambda calculus, type theory, denotational semantics, compiler design internals.</div><div class="rm-tags"><span class="rm-tag l">Lambda Calculus</span><span class="rm-tag l">Types</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-pane" id="rmp-int">
+      <div class="roadmap">
+        <div class="rm-phase"><div class="rm-phase-label">Phase 1 — Prerequisites</div>
+          <div class="rm-item core"><div class="rm-dot">1</div><div class="rm-body"><div class="rm-title">SE Foundations (complete first)</div><div class="rm-desc">Finish phases 1–2 of Software Engineering before starting here. Integration demands solid CS underpinning.</div><div class="rm-tags"><span class="rm-tag a">Required First</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 2 — Integration Fundamentals</div>
+          <div class="rm-item core"><div class="rm-dot">2</div><div class="rm-body"><div class="rm-title">Enterprise Integration Patterns</div><div class="rm-desc">The 65 canonical EIP patterns — message channels, routers, transformers, aggregators. Implemented via Apache Camel.</div><div class="rm-tags"><span class="rm-tag a">EIP</span><span class="rm-tag a">Apache Camel</span><span class="rm-tag">Messaging</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">3</div><div class="rm-body"><div class="rm-title">Message Queues & Event Streaming</div><div class="rm-desc">RabbitMQ, Apache Kafka, exactly-once semantics, Kafka Streams, event-driven architecture patterns.</div><div class="rm-tags"><span class="rm-tag a">Kafka</span><span class="rm-tag a">RabbitMQ</span><span class="rm-tag">Event-driven</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">4</div><div class="rm-body"><div class="rm-title">SOA & Web Services</div><div class="rm-desc">SOA principles, SOAP/WSDL internals, ESB concept, and why modern systems shifted to microservices.</div><div class="rm-tags"><span class="rm-tag">SOA</span><span class="rm-tag">SOAP</span><span class="rm-tag">ESB</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 3 — Modern Integration</div>
+          <div class="rm-item core"><div class="rm-dot">5</div><div class="rm-body"><div class="rm-title">Microservices Architecture</div><div class="rm-desc">DDD, bounded contexts, saga pattern, CQRS, event sourcing, service decomposition strategies.</div><div class="rm-tags"><span class="rm-tag g">DDD</span><span class="rm-tag g">Sagas</span><span class="rm-tag g">CQRS</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">6</div><div class="rm-body"><div class="rm-title">API Gateways & Service Mesh</div><div class="rm-desc">Kong, Istio, mTLS, circuit breakers with Resilience4j, distributed tracing with Jaeger.</div><div class="rm-tags"><span class="rm-tag b">Istio</span><span class="rm-tag b">Kong</span><span class="rm-tag">Circuit Breakers</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">7</div><div class="rm-body"><div class="rm-title">Data Integration & ETL/ELT</div><div class="rm-desc">Apache Spark, dbt, Airflow DAGs, Debezium CDC, medallion lakehouse architecture.</div><div class="rm-tags"><span class="rm-tag a">Spark</span><span class="rm-tag a">dbt</span><span class="rm-tag a">Airflow</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">8</div><div class="rm-body"><div class="rm-title">ERP Integration</div><div class="rm-desc">SAP OData APIs, Oracle Fusion REST, Salesforce Platform Events, MuleSoft, strangler fig pattern.</div><div class="rm-tags"><span class="rm-tag">SAP</span><span class="rm-tag">Oracle</span><span class="rm-tag">MuleSoft</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 4 — PhD Research Level</div>
+          <div class="rm-item"><div class="rm-dot">9</div><div class="rm-body"><div class="rm-title">Formal Integration Models</div><div class="rm-desc">Pi-calculus, CSP, algebraic service composition, and formal verification of integration contracts.</div><div class="rm-tags"><span class="rm-tag l">pi-calculus</span><span class="rm-tag l">CSP</span><span class="rm-tag l">Formal Contracts</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-pane" id="rmp-cloud">
+      <div class="roadmap">
+        <div class="rm-phase"><div class="rm-phase-label">Phase 1 — Foundations</div>
+          <div class="rm-item core"><div class="rm-dot">1</div><div class="rm-body"><div class="rm-title">Linux & Shell Mastery</div><div class="rm-desc">File system, permissions, processes, shell scripting, sed/awk, package management.</div><div class="rm-tags"><span class="rm-tag g">Bash</span><span class="rm-tag g">Linux</span><span class="rm-tag">Cron</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">2</div><div class="rm-body"><div class="rm-title">Networking Fundamentals</div><div class="rm-desc">Subnets, VLANs, NAT, firewalls, DNS, BGP basics — how cloud networking maps to physical.</div><div class="rm-tags"><span class="rm-tag g">VPC</span><span class="rm-tag g">Subnets</span><span class="rm-tag">DNS</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">3</div><div class="rm-body"><div class="rm-title">Docker & Containers</div><div class="rm-desc">Images, layers, multi-stage Dockerfiles, Docker Compose, container networking and security.</div><div class="rm-tags"><span class="rm-tag b">Docker</span><span class="rm-tag b">Compose</span><span class="rm-tag">Images</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 2 — Cloud & Orchestration</div>
+          <div class="rm-item core"><div class="rm-dot">4</div><div class="rm-body"><div class="rm-title">Cloud Fundamentals (AWS / Azure / GCP)</div><div class="rm-desc">Compute, storage, IAM, VPC, managed databases, the shared responsibility model.</div><div class="rm-tags"><span class="rm-tag b">AWS</span><span class="rm-tag b">Azure</span><span class="rm-tag b">GCP</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">5</div><div class="rm-body"><div class="rm-title">Kubernetes in Production</div><div class="rm-desc">Pods, Deployments, Services, Ingress, Helm, RBAC, HPA autoscaling, GitOps with ArgoCD.</div><div class="rm-tags"><span class="rm-tag b">Kubernetes</span><span class="rm-tag b">Helm</span><span class="rm-tag">ArgoCD</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">6</div><div class="rm-body"><div class="rm-title">Infrastructure as Code</div><div class="rm-desc">Terraform providers, state management, modules; Ansible playbooks and roles.</div><div class="rm-tags"><span class="rm-tag a">Terraform</span><span class="rm-tag a">Ansible</span><span class="rm-tag">State</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">7</div><div class="rm-body"><div class="rm-title">CI/CD Pipelines</div><div class="rm-desc">GitHub Actions, GitLab CI, blue/green deployments, canary releases, feature flags.</div><div class="rm-tags"><span class="rm-tag g">GitHub Actions</span><span class="rm-tag">Canary</span><span class="rm-tag">GitOps</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 3 — Advanced Operations</div>
+          <div class="rm-item"><div class="rm-dot">8</div><div class="rm-body"><div class="rm-title">Observability</div><div class="rm-desc">OpenTelemetry, Prometheus, Grafana, structured logging, distributed tracing.</div><div class="rm-tags"><span class="rm-tag a">Prometheus</span><span class="rm-tag a">Grafana</span><span class="rm-tag a">OpenTelemetry</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">9</div><div class="rm-body"><div class="rm-title">Site Reliability Engineering</div><div class="rm-desc">SLOs, error budgets, toil reduction, chaos engineering, incident management best practices.</div><div class="rm-tags"><span class="rm-tag b">SLOs</span><span class="rm-tag b">Error Budgets</span><span class="rm-tag">Chaos</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">10</div><div class="rm-body"><div class="rm-title">Platform Engineering</div><div class="rm-desc">Internal developer platforms, Backstage.io, self-service infrastructure, DORA metrics.</div><div class="rm-tags"><span class="rm-tag">Backstage</span><span class="rm-tag">DORA</span><span class="rm-tag">IDP</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-pane" id="rmp-ai">
+      <div class="roadmap">
+        <div class="rm-phase"><div class="rm-phase-label">Phase 1 — Mathematical Foundations</div>
+          <div class="rm-item core"><div class="rm-dot">1</div><div class="rm-body"><div class="rm-title">Linear Algebra for ML</div><div class="rm-desc">Vectors, matrices, eigenvalues, SVD, PCA. Every neural network is a composition of linear transforms.</div><div class="rm-tags"><span class="rm-tag l">Matrices</span><span class="rm-tag l">SVD</span><span class="rm-tag l">PCA</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">2</div><div class="rm-body"><div class="rm-title">Calculus & Optimization</div><div class="rm-desc">Partial derivatives, chain rule, gradient descent, Adam optimizer, learning rate schedules.</div><div class="rm-tags"><span class="rm-tag l">Backprop</span><span class="rm-tag l">Adam</span><span class="rm-tag">Gradients</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">3</div><div class="rm-body"><div class="rm-title">Probability & Statistics</div><div class="rm-desc">Distributions, Bayes theorem, MLE, MAP estimation, hypothesis testing for ML practitioners.</div><div class="rm-tags"><span class="rm-tag l">Bayes</span><span class="rm-tag l">MLE</span><span class="rm-tag">Distributions</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 2 — Classical & Core ML</div>
+          <div class="rm-item core"><div class="rm-dot">4</div><div class="rm-body"><div class="rm-title">Classical Machine Learning</div><div class="rm-desc">Regression, trees, random forests, SVMs, clustering, bias-variance tradeoff with scikit-learn.</div><div class="rm-tags"><span class="rm-tag a">scikit-learn</span><span class="rm-tag">Random Forests</span><span class="rm-tag">SVMs</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">5</div><div class="rm-body"><div class="rm-title">Deep Learning with PyTorch</div><div class="rm-desc">Neural architectures, CNNs, RNNs, batch normalization, dropout — building from scratch.</div><div class="rm-tags"><span class="rm-tag a">PyTorch</span><span class="rm-tag a">CNNs</span><span class="rm-tag a">RNNs</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">6</div><div class="rm-body"><div class="rm-title">Transformers & Attention</div><div class="rm-desc">Self-attention mechanism, multi-head attention, BERT, GPT architecture, scaling laws.</div><div class="rm-tags"><span class="rm-tag l">Attention</span><span class="rm-tag l">BERT</span><span class="rm-tag l">GPT</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 3 — Applied & Production AI</div>
+          <div class="rm-item"><div class="rm-dot">7</div><div class="rm-body"><div class="rm-title">NLP & Large Language Models</div><div class="rm-desc">Fine-tuning (LoRA, QLoRA), RAG pipelines, prompt engineering, building on LLM APIs.</div><div class="rm-tags"><span class="rm-tag b">LLMs</span><span class="rm-tag b">RAG</span><span class="rm-tag b">LoRA</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">8</div><div class="rm-body"><div class="rm-title">MLOps & Production AI</div><div class="rm-desc">MLflow, feature stores, model serving, A/B testing, drift detection, responsible AI.</div><div class="rm-tags"><span class="rm-tag a">MLflow</span><span class="rm-tag">Feast</span><span class="rm-tag">Drift Detection</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 4 — PhD Research Level</div>
+          <div class="rm-item"><div class="rm-dot">9</div><div class="rm-body"><div class="rm-title">Statistical Learning Theory</div><div class="rm-desc">PAC learning framework, VC dimension, Rademacher complexity — why ML generalizes at all.</div><div class="rm-tags"><span class="rm-tag l">PAC Learning</span><span class="rm-tag l">VC Dimension</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">10</div><div class="rm-body"><div class="rm-title">Reinforcement Learning & RLHF</div><div class="rm-desc">MDPs, PPO, policy gradients, RLHF as used in LLM alignment, multi-agent systems, offline RL.</div><div class="rm-tags"><span class="rm-tag l">RLHF</span><span class="rm-tag l">PPO</span><span class="rm-tag">MDPs</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-pane" id="rmp-sec">
+      <div class="roadmap">
+        <div class="rm-phase"><div class="rm-phase-label">Phase 1 — Foundations</div>
+          <div class="rm-item core"><div class="rm-dot">1</div><div class="rm-body"><div class="rm-title">Security Mindset & Threat Modeling</div><div class="rm-desc">How attackers think, STRIDE/PASTA frameworks — building security into design from day one.</div><div class="rm-tags"><span class="rm-tag">STRIDE</span><span class="rm-tag">Threat Modeling</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">2</div><div class="rm-body"><div class="rm-title">Application Security (OWASP Top 10)</div><div class="rm-desc">Injection, broken auth, XSS, IDOR, SSRF — each with real exploit examples and mitigations.</div><div class="rm-tags"><span class="rm-tag">OWASP</span><span class="rm-tag">XSS</span><span class="rm-tag">SQLi</span><span class="rm-tag">SSRF</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 2 — Core Security</div>
+          <div class="rm-item core"><div class="rm-dot">3</div><div class="rm-body"><div class="rm-title">Cryptography</div><div class="rm-desc">Symmetric/asymmetric encryption, hash functions, TLS deep dive, PKI, post-quantum algorithms.</div><div class="rm-tags"><span class="rm-tag b">TLS</span><span class="rm-tag b">PKI</span><span class="rm-tag">Post-Quantum</span></div></div></div>
+          <div class="rm-item core"><div class="rm-dot">4</div><div class="rm-body"><div class="rm-title">Identity & Access Management</div><div class="rm-desc">OAuth 2.0, OIDC, SAML, JWT internals, RBAC, ABAC, zero trust architecture.</div><div class="rm-tags"><span class="rm-tag b">OAuth2</span><span class="rm-tag b">OIDC</span><span class="rm-tag">Zero Trust</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">5</div><div class="rm-body"><div class="rm-title">Network Security</div><div class="rm-desc">Firewalls, IDS/IPS, VPNs, network segmentation, Wireshark analysis, SSL stripping attacks.</div><div class="rm-tags"><span class="rm-tag">Firewalls</span><span class="rm-tag">IDS/IPS</span><span class="rm-tag">Wireshark</span></div></div></div>
+        </div>
+        <div class="rm-phase"><div class="rm-phase-label">Phase 3 — Advanced</div>
+          <div class="rm-item"><div class="rm-dot">6</div><div class="rm-body"><div class="rm-title">Cloud Security & DevSecOps</div><div class="rm-desc">Container scanning, Vault secrets management, CSPM, SAST/DAST in CI/CD pipelines.</div><div class="rm-tags"><span class="rm-tag a">Vault</span><span class="rm-tag a">SAST/DAST</span><span class="rm-tag a">CSPM</span></div></div></div>
+          <div class="rm-item"><div class="rm-dot">7</div><div class="rm-body"><div class="rm-title">Incident Response & Forensics</div><div class="rm-desc">SIEM tools, log analysis, memory forensics, ransomware response playbooks, chain of custody.</div><div class="rm-tags"><span class="rm-tag">SIEM</span><span class="rm-tag">Forensics</span><span class="rm-tag">Splunk</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div class="page padded" id="page-contents">
+  <div class="contents-layout">
+    <div class="contents-sidebar" id="cSidebar">
+      <div class="cs-sec">Software Engineering</div>
+      <button class="cs-item active" onclick="selTopic('dsa')">Data Structures & Algorithms</button>
+      <button class="cs-item" onclick="selTopic('os')">Operating Systems</button>
+      <button class="cs-item" onclick="selTopic('networks')">Computer Networks</button>
+      <button class="cs-item" onclick="selTopic('databases')">Database Systems</button>
+      <button class="cs-item" onclick="selTopic('patterns')">Design Patterns</button>
+      <button class="cs-item" onclick="selTopic('distributed')">Distributed Systems</button>
+      <button class="cs-item" onclick="selTopic('api')">API Design</button>
+      <div class="cs-sec">Integration</div>
+      <button class="cs-item" onclick="selTopic('eip')">Enterprise Integration Patterns</button>
+      <button class="cs-item" onclick="selTopic('kafka')">Kafka & Event Streaming</button>
+      <button class="cs-item" onclick="selTopic('microservices')">Microservices Architecture</button>
+      <div class="cs-sec">Cloud & DevOps</div>
+      <button class="cs-item" onclick="selTopic('docker')">Docker & Containers</button>
+      <button class="cs-item" onclick="selTopic('kubernetes')">Kubernetes</button>
+      <button class="cs-item" onclick="selTopic('iac')">Infrastructure as Code</button>
+      <button class="cs-item" onclick="selTopic('cicd')">CI/CD Pipelines</button>
+      <div class="cs-sec">AI & Machine Learning</div>
+      <button class="cs-item" onclick="selTopic('ml-math')">Math Foundations for ML</button>
+      <button class="cs-item" onclick="selTopic('classical-ml')">Classical Machine Learning</button>
+      <button class="cs-item" onclick="selTopic('deep-learning')">Deep Learning</button>
+      <button class="cs-item" onclick="selTopic('transformers')">Transformers & LLMs</button>
+      <div class="cs-sec">Security</div>
+      <button class="cs-item" onclick="selTopic('appsec')">Application Security</button>
+      <button class="cs-item" onclick="selTopic('crypto')">Cryptography</button>
+      <button class="cs-item" onclick="selTopic('iam')">Identity & Access</button>
+    </div>
+    <div class="contents-main" id="cMain"></div>
+  </div>
+</div>
+
+<!-- LECTURE -->
+<div class="page padded" id="page-lecture">
+  <div class="lecture-layout">
+    <div class="lecture-main" id="lMain"></div>
+    <div class="lecture-sidebar">
+      <div class="prog-wrap">
+        <div class="prog-label"><span>Topic progress</span><span id="progPct">8%</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:8%"></div></div>
+      </div>
+      <div class="lsb-title">Lessons</div>
+      <div id="lsbList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page padded" id="page-quiz">
+  <div class="quiz-page">
+    <div class="sh-label">Test yourself</div>
+    <div class="sh-title">Knowledge <i>Checks</i></div>
+    <div class="qts">
+      <button class="qts-btn active" onclick="selQuizTrack('all',this)">All Topics</button>
+      <button class="qts-btn" onclick="selQuizTrack('se',this)">Software Eng.</button>
+      <button class="qts-btn" onclick="selQuizTrack('integration',this)">Integration</button>
+      <button class="qts-btn" onclick="selQuizTrack('cloud',this)">Cloud & DevOps</button>
+      <button class="qts-btn" onclick="selQuizTrack('ai',this)">AI & ML</button>
+      <button class="qts-btn" onclick="selQuizTrack('security',this)">Security</button>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="page padded" id="page-resources">
+  <div class="resources-page">
+    <div class="sh-label">Free Materials</div>
+    <div class="sh-title">Learn with the <i>best</i></div>
+    <p style="font-size:.85rem;color:var(--ink3);font-weight:300;margin-top:.4rem">Curated books, courses, and papers — all freely available.</p>
+    <div class="res-grid">
+      <div class="res-card"><div class="res-type">Book — Free Online</div><div class="res-name">SICP — Structure & Interpretation of Computer Programs</div><div class="res-desc">The MIT classic. Teaches computational thinking using Scheme. Foundational for serious CS.</div><a href="https://mitpress.mit.edu/sicp" class="res-link" target="_blank">Read free</a></div>
+      <div class="res-card"><div class="res-type">Course — Free</div><div class="res-name">MIT 6.006 — Introduction to Algorithms</div><div class="res-desc">Full MIT undergraduate algorithms course. Lecture notes, problem sets, exams. No signup.</div><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" class="res-link" target="_blank">ocw.mit.edu</a></div>
+      <div class="res-card"><div class="res-type">Book — Open Access</div><div class="res-name">Designing Data-Intensive Applications</div><div class="res-desc">Martin Kleppmann's essential guide to distributed systems, databases, and trade-offs at scale.</div><a href="https://dataintensive.net" class="res-link" target="_blank">dataintensive.net</a></div>
+      <div class="res-card"><div class="res-type">Course — Free</div><div class="res-name">CS50 — Harvard Introduction to CS</div><div class="res-desc">The world's most watched CS course. C, Python, algorithms, web development, AI.</div><a href="https://cs50.harvard.edu" class="res-link" target="_blank">cs50.harvard.edu</a></div>
+      <div class="res-card"><div class="res-type">Course — Free</div><div class="res-name">fast.ai — Practical Deep Learning</div><div class="res-desc">Top-down, practical deep learning. Build real things first, understand theory as needed.</div><a href="https://fast.ai" class="res-link" target="_blank">fast.ai</a></div>
+      <div class="res-card"><div class="res-type">Papers — Open Access</div><div class="res-name">arXiv — Computer Science</div><div class="res-desc">Every CS research paper, free. Systems, AI, cryptography, distributed computing.</div><a href="https://arxiv.org/list/cs/recent" class="res-link" target="_blank">arxiv.org/cs</a></div>
+      <div class="res-card"><div class="res-type">Book — Free PDF</div><div class="res-name">The Linux Command Line</div><div class="res-desc">William Shotts' complete guide to the Linux shell. Essential for server and cloud work.</div><a href="https://linuxcommand.org/tlcl.php" class="res-link" target="_blank">linuxcommand.org</a></div>
+      <div class="res-card"><div class="res-type">Resource — Free</div><div class="res-name">roadmap.sh</div><div class="res-desc">Community-maintained visual roadmaps for dozens of engineering roles and specializations.</div><a href="https://roadmap.sh" class="res-link" target="_blank">roadmap.sh</a></div>
+      <div class="res-card"><div class="res-type">Papers — Summarized</div><div class="res-name">The Morning Paper (archive)</div><div class="res-desc">CS research papers summarized accessibly. Systems, ML, distributed computing, security.</div><a href="https://blog.acolyer.org" class="res-link" target="_blank">blog.acolyer.org</a></div>
+    </div>
+  </div>
+</div>
+
+<div style="border-top:1px solid var(--line)">
+  <div class="site-footer">
+    <div style="display:flex;align-items:center;gap:7px;cursor:pointer" onclick="showPage('home')">
+      <div class="logo-mark" style="width:22px;height:22px;border-radius:5px"><svg width="11" height="11" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="3.2" fill="#f7f5f0"/><path d="M9 2.5v2.5M9 13v2.5M2.5 9H5M13 9h2.5" stroke="#f7f5f0" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <span style="font-family:'Lora',serif;font-size:.9rem;font-weight:600;color:var(--ink)">eunice</span>
+    </div>
+    <span class="sf-copy">Open knowledge, for everyone.</span>
+    <div class="sf-links">
+      <button onclick="showPage('roadmap')">Roadmaps</button>
+      <button onclick="showPage('contents')">Contents</button>
+      <button onclick="showPage('quiz')">Quiz</button>
+      <button onclick="showPage('resources')">Resources</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── NAV ── */
+const PAGES=['home','roadmap','contents','lecture','quiz','resources'];
+function showPage(id){
+  PAGES.forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('active',p===id);
+    const b=document.getElementById('tab-'+p);
+    if(b) b.classList.toggle('active',p===id);
+  });
+  document.querySelectorAll('.mobile-nav button').forEach(b=>{
+    b.classList.toggle('mnav-active',b.textContent.toLowerCase().replace(/\s/g,'')===id.toLowerCase().replace(/\s/g,''));
+  });
+  window.scrollTo(0,0);
+  if(id==='contents'&&!cInit) initContents();
+  if(id==='lecture'&&!lInit)  initLecture();
+  if(id==='quiz'&&!qInit)     initQuiz();
+}
+function openTrack(t){
+  showPage('roadmap');
+  setTimeout(()=>{
+    document.querySelectorAll('.rm-pane').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+    const p=document.getElementById('rmp-'+t);
+    const b=document.querySelector(`.rtab[onclick*="'${t}'"]`);
+    if(p) p.classList.add('active');
+    if(b) b.classList.add('active');
+  },50);
+}
+function switchRm(id,btn){
+  document.querySelectorAll('.rm-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('rmp-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open')}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open')}
+
+/* ── THEME ── */
+let dark=false;
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.getElementById('themeBtn').textContent=dark?'☀':'🌙';
+}
+
+/* ── TOPIC DATA ── */
+const TD={
+  dsa:{title:'Data Structures & Algorithms',level:'Foundational',lc:'g',track:'Software Engineering',desc:'The core of every CS interview and production system. Covers arrays through advanced graph algorithms.',lessons:['Introduction to Big-O Notation','Arrays and Dynamic Arrays','Linked Lists — Singly & Doubly','Stacks and Queues','Hash Maps and Collision Resolution','Binary Trees and BSTs','Heaps and Priority Queues','Graphs — Representation','BFS and Depth-First Search','Sorting — Merge, Quick, Heap','Dynamic Programming Foundations','Advanced DP — Knapsack, LCS']},
+  os:{title:'Operating Systems',level:'Foundational',lc:'g',track:'Software Engineering',desc:'How the OS manages processes, memory, and I/O. Essential context for writing efficient, reliable systems.',lessons:['Processes and Threads','CPU Scheduling Algorithms','Memory Management & Virtual Memory','File Systems Internals','I/O and Interrupts','Deadlocks and Prevention','Linux Kernel Basics','Concurrency Primitives']},
+  networks:{title:'Computer Networks',level:'Foundational',lc:'g',track:'Software Engineering',desc:'The full networking stack. How every request on the internet actually works.',lessons:['OSI Model Overview','TCP vs UDP','IP Addressing & Subnets','DNS — How It Really Works','HTTP/1.1, HTTP/2, HTTP/3','TLS and Certificate Chains','WebSockets and SSE','Load Balancers and CDN']},
+  databases:{title:'Database Systems',level:'Intermediate',lc:'b',track:'Software Engineering',desc:'Relational theory, SQL mastery, and modern NoSQL paradigms. Understand storage engines inside-out.',lessons:['Relational Model & Normalization','SQL Fundamentals','Indexes — B-trees & Hash','Query Optimization','Transactions & ACID','Concurrency Control','Document Databases (MongoDB)','Key-Value Stores (Redis)','Column Stores (Cassandra)']},
+  patterns:{title:'Design Patterns & SOLID',level:'Intermediate',lc:'b',track:'Software Engineering',desc:'The vocabulary of software design. Recognize good and bad designs immediately.',lessons:['SOLID Principles','Creational Patterns','Structural Patterns','Behavioral Patterns','Repository Pattern','Dependency Injection','Clean Architecture','Anti-patterns to Avoid']},
+  distributed:{title:'Distributed Systems',level:'Advanced',lc:'a',track:'Software Engineering',desc:'CAP theorem, consensus, and designing systems that survive partial failures at scale.',lessons:['CAP Theorem in Practice','Consistency Models','Raft Consensus Algorithm','Paxos — Intuition','Leader Election','Clock Synchronization','Distributed Transactions','Designing for Failure']},
+  api:{title:'API Design',level:'Intermediate',lc:'b',track:'Software Engineering',desc:'REST, GraphQL, gRPC — and when to choose each. Build APIs developers enjoy using.',lessons:['REST Maturity Model','OpenAPI 3.0','GraphQL Schema Design','gRPC & Protocol Buffers','API Versioning','Rate Limiting & Pagination','Auth in APIs','API Gateway Patterns']},
+  eip:{title:'Enterprise Integration Patterns',level:'Intermediate',lc:'a',track:'Integration',desc:'The 65 canonical patterns — the vocabulary of every integration engineer.',lessons:['What Are EIPs?','Message Channels','Message Routers','Message Transformers','Aggregators & Splitters','Dead Letter Queues','Apache Camel Basics','Real-world Integration Architectures']},
+  kafka:{title:'Kafka & Event Streaming',level:'Advanced',lc:'a',track:'Integration',desc:'Apache Kafka from first principles through production operations.',lessons:['Kafka Architecture','Producers and Consumers','Topics, Partitions & Offsets','Consumer Groups','Kafka Streams API','Schema Registry & Avro','Exactly-Once Semantics','Kafka in Production']},
+  microservices:{title:'Microservices Architecture',level:'Advanced',lc:'a',track:'Integration',desc:'Domain-driven decomposition and managing the complexity microservices introduce.',lessons:['Monolith vs Microservices','Domain-Driven Design','Bounded Contexts','Sync vs Async Communication','Saga Pattern','CQRS and Event Sourcing','Service Mesh with Istio','Observability in Microservices']},
+  docker:{title:'Docker & Containers',level:'Foundational',lc:'g',track:'Cloud & DevOps',desc:'Container fundamentals from first principles. Write Dockerfiles you are proud of.',lessons:['What Is a Container?','Docker Architecture','Writing Dockerfiles','Layers and Caching','Multi-Stage Builds','Docker Compose','Container Networking','Security Best Practices']},
+  kubernetes:{title:'Kubernetes',level:'Intermediate',lc:'b',track:'Cloud & DevOps',desc:'The de-facto standard for container orchestration — from basics to production operations.',lessons:['Kubernetes Architecture','Pods and ReplicaSets','Deployments & Updates','Services and Ingress','ConfigMaps & Secrets','RBAC and Security','Helm Package Manager','Autoscaling — HPA & VPA','GitOps with ArgoCD']},
+  iac:{title:'Infrastructure as Code',level:'Intermediate',lc:'b',track:'Cloud & DevOps',desc:'Terraform and Ansible — treat infrastructure like software.',lessons:['Why IaC?','Terraform Basics','Providers and Resources','State & Remote Backends','Terraform Modules','Ansible Playbooks','Roles and Inventories','Testing Infrastructure Code']},
+  cicd:{title:'CI/CD Pipelines',level:'Intermediate',lc:'b',track:'Cloud & DevOps',desc:'Automated build, test, and deploy pipelines. Ship code confidently.',lessons:['CI/CD Concepts','GitHub Actions Fundamentals','Building Docker Images in CI','Running Tests Automatically','Deployment Strategies','Blue/Green and Canary','Feature Flags','GitOps Principles']},
+  'ml-math':{title:'Math Foundations for ML',level:'Foundational',lc:'l',track:'AI & ML',desc:'The mathematical substrate every ML practitioner must understand deeply.',lessons:['Vectors & Matrix Operations','Matrix Multiplication Intuition','Eigenvalues and Eigenvectors','SVD and PCA','Derivatives & Chain Rule','Gradient Descent Intuition','Probability Basics','Bayes Theorem Applied to ML']},
+  'classical-ml':{title:'Classical Machine Learning',level:'Foundational',lc:'l',track:'AI & ML',desc:'Linear models, trees, and ensembles. Still solves 80% of real problems faster than deep learning.',lessons:['Linear Regression','Logistic Regression','Decision Trees','Random Forests','Gradient Boosting (XGBoost)','Support Vector Machines','k-Means Clustering','Model Evaluation & CV']},
+  'deep-learning':{title:'Deep Learning',level:'Intermediate',lc:'l',track:'AI & ML',desc:'Build neural networks from scratch using PyTorch. Understand every layer, every parameter.',lessons:['Neural Network Fundamentals','Backpropagation from Scratch','Activation Functions','Batch Norm & Dropout','Convolutional Neural Networks','RNNs & LSTMs','Training at Scale','Debugging Neural Networks']},
+  transformers:{title:'Transformers & LLMs',level:'Advanced',lc:'l',track:'AI & ML',desc:'Self-attention, the Transformer architecture, and how modern LLMs work under the hood.',lessons:['Attention Mechanism','Multi-Head Attention','Positional Encoding','Transformer Architecture','BERT — Pre-training & Fine-tuning','GPT — Autoregressive Models','Scaling Laws','Fine-tuning with LoRA','Retrieval-Augmented Generation']},
+  appsec:{title:'Application Security',level:'Intermediate',lc:'a',track:'Security',desc:'OWASP Top 10, threat modeling, and security built into software from day one.',lessons:['Security Mindset','OWASP Top 10 Overview','SQL Injection Deep Dive','Cross-Site Scripting','Broken Authentication','IDOR & Broken Access Control','SSRF and XXE','Secure Code Review','Security Testing in CI']},
+  crypto:{title:'Cryptography',level:'Advanced',lc:'a',track:'Security',desc:'Symmetric encryption, public-key cryptography, TLS internals, post-quantum algorithms.',lessons:['Symmetric Encryption (AES)','Hash Functions (SHA-256/3)','Asymmetric Crypto (RSA, ECC)','TLS 1.3 — Handshake','Certificate Authorities & PKI','Key Management','JWT Internals & Pitfalls','Post-Quantum Cryptography']},
+  iam:{title:'Identity & Access Management',level:'Intermediate',lc:'a',track:'Security',desc:'OAuth 2.0, OIDC, zero trust — designing access control that is secure and usable.',lessons:['Auth vs Authorization','OAuth 2.0 Flows','OpenID Connect (OIDC)','JWT Deep Dive','SAML for Enterprise SSO','RBAC and ABAC Models','Zero Trust Architecture','Privileged Access Management']}
+};
+const LC_COLORS={g:'background:var(--g-soft);color:var(--green)',b:'background:var(--b-soft);color:var(--blue)',a:'background:var(--a-soft);color:var(--amber)',l:'background:var(--l-soft);color:var(--lilac)'};
+
+/* ── CONTENTS ── */
+let cInit=false, curTopicId='dsa', curLessonIdx=0;
+function initContents(){cInit=true;selTopic('dsa');}
+function selTopic(id){
+  curTopicId=id;
+  const d=TD[id]; if(!d) return;
+  document.querySelectorAll('.cs-item').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===`selTopic('${id}')`));
+  const ll=d.lessons.map((l,i)=>`
+    <div class="lesson-item ${i===0?'active-lesson':''}" onclick="openLesson('${id}',${i},this)">
+      <div class="li-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="li-info"><div class="li-name">${l}</div><div class="li-type">Lesson ${i+1} of ${d.lessons.length}</div></div>
+      <span class="li-badge">${i===0?'Open':'—'}</span>
+    </div>`).join('');
+  document.getElementById('cMain').innerHTML=`
+    <div class="topic-header">
+      <div class="topic-level" style="${LC_COLORS[d.lc]}">${d.level}</div>
+      <h2>${d.title}</h2>
+      <p>${d.desc}</p>
+      <p style="font-size:.72rem;color:var(--ink3);margin-top:.5rem">Track: ${d.track} &nbsp;·&nbsp; ${d.lessons.length} lessons</p>
+    </div>
+    <div class="lesson-list">${ll}</div>`;
+}
+function openLesson(tid,idx,el){
+  document.querySelectorAll('.lesson-item').forEach(li=>li.classList.remove('active-lesson'));
+  if(el) el.classList.add('active-lesson');
+  loadLecture(tid,idx);
+  showPage('lecture');
+}
+
+/* ── LECTURE ── */
+let lInit=false;
+const LECTURE_CONTENT={
+  dsa_0:{body:`<h3>What is Big-O?</h3><p>Big-O describes the <strong>upper bound</strong> of an algorithm's growth rate as input size <em>n</em> grows toward infinity. We ignore constants — they become irrelevant at scale.</p>
+<div class="code-block"><span class="cm">// O(n) — linear time</span>
+<span class="kw">function</span> findMax(arr) {
+  <span class="kw">let</span> max = arr[0];
+  <span class="kw">for</span> (<span class="kw">let</span> i = 1; i &lt; arr.length; i++) {
+    <span class="kw">if</span> (arr[i] > max) max = arr[i];
+  }
+  <span class="kw">return</span> max;
+}</div>
+<h3>Common Complexities</h3><ul><li><strong>O(1)</strong> — Constant. Array index access, hash map lookup (amortized).</li><li><strong>O(log n)</strong> — Logarithmic. Binary search, balanced BST operations.</li><li><strong>O(n)</strong> — Linear. Single-pass scan, linear search.</li><li><strong>O(n log n)</strong> — Merge sort, quicksort average case.</li><li><strong>O(n²)</strong> — Quadratic. Nested loops, naive solutions.</li><li><strong>O(2ⁿ)</strong> — Exponential. Naive recursive Fibonacci.</li></ul>
+<div class="callout"><p><strong>Rule of thumb:</strong> n ≤ 10⁸ → O(n) is fine. n ≤ 10⁶ → O(n log n). n ≤ 10⁴ → O(n²) may work. n ≤ 20 → O(2ⁿ) acceptable.</p></div>
+<h3>Space Complexity</h3><p>Big-O applies equally to memory. Recursive algorithms use O(depth) stack space — watch for stack overflows on deep recursion with large inputs.</p>
+<div class="code-block"><span class="cm">// O(n) space — new array</span>
+<span class="kw">const</span> doubled = arr.map(x => x * 2);
+
+<span class="cm">// O(1) space — in-place</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = 0; i &lt; arr.length; i++) arr[i] *= 2;</div>`},
+  dsa_1:{body:`<h3>Arrays in Memory</h3><p>Arrays store elements in <strong>contiguous memory</strong>. This gives O(1) random access — the CPU computes the address as <code>base + index × element_size</code> directly.</p><p>The trade-off: inserting or deleting in the middle requires shifting every subsequent element — O(n) in the worst case.</p>
+<div class="code-block"><span class="cm"># Python list is a dynamic array</span>
+arr = [1, 2, 3, 4, 5]
+arr[2]           <span class="cm"># O(1) — index access</span>
+arr.append(6)    <span class="cm"># O(1) amortized</span>
+arr.insert(0, 0) <span class="cm"># O(n) — shifts all elements</span></div>
+<h3>Dynamic Array Resizing</h3><p>When a dynamic array runs out of capacity it allocates a new array — typically 2× the old size — and copies all elements. This ensures the amortized cost of n appends is O(n) total.</p>
+<div class="callout"><p>Why double? Each element is copied at most log(n) times across all resize events, giving O(1) amortized per append.</p></div>
+<h3>Two-Pointer Pattern</h3><p>Many O(n²) array problems reduce to O(n) with two pointers. Example: find two numbers in a sorted array summing to a target.</p>
+<div class="code-block"><span class="kw">def</span> two_sum_sorted(arr, target):
+    left, right = 0, len(arr) - 1
+    <span class="kw">while</span> left &lt; right:
+        s = arr[left] + arr[right]
+        <span class="kw">if</span> s == target:   <span class="kw">return</span> (left, right)
+        <span class="kw">elif</span> s &lt; target:  left += 1
+        <span class="kw">else</span>:             right -= 1
+    <span class="kw">return</span> None  <span class="cm"># O(n) time, O(1) space</span></div>`},
+  networks_0:{body:`<h3>Why Layers?</h3><p>The OSI model splits networking into 7 layers so each can be designed, tested, and replaced independently. In practice, TCP/IP collapses these into 4: Link, Internet, Transport, Application.</p>
+<h3>The 7 OSI Layers</h3><ul><li><strong>Physical (L1)</strong> — Bits over wire/fiber/radio. Cables, NICs, hubs.</li><li><strong>Data Link (L2)</strong> — Frames between adjacent nodes. MAC addresses, Ethernet, switches.</li><li><strong>Network (L3)</strong> — Packets across networks. IP addresses, routers, ICMP.</li><li><strong>Transport (L4)</strong> — End-to-end segments. TCP (reliable), UDP (fast, unreliable).</li><li><strong>Session (L5)</strong> — Connection management. Often folded into application layer.</li><li><strong>Presentation (L6)</strong> — Encoding, encryption, compression.</li><li><strong>Application (L7)</strong> — HTTP, DNS, SMTP, SSH — what your code talks to.</li></ul>
+<div class="callout"><p>When debugging network issues, think in layers: is the physical link up? Is routing correct? Is the TCP connection being established? Is the application protocol behaving correctly?</p></div>
+<h3>How a Request Traverses the Stack</h3><p>When your browser requests a webpage, the HTTP request (L7) is handed to the OS transport layer (TCP, L4) which wraps it in segments, passed to IP (L3) for routing, then Ethernet (L2) for the local network, and finally the physical bits are transmitted. At the server, the process reverses.</p>`}
+};
+
+function initLecture(){lInit=true;loadLecture('dsa',0);}
+function loadLecture(tid,idx){
+  curTopicId=tid; curLessonIdx=idx;
+  const d=TD[tid]; if(!d) return;
+  const pct=Math.round(((idx+1)/d.lessons.length)*100);
+  const pf=document.getElementById('progFill');
+  const pp=document.getElementById('progPct');
+  if(pf) pf.style.width=pct+'%';
+  if(pp) pp.textContent=pct+'%';
+  const lb=document.getElementById('lsbList');
+  if(lb) lb.innerHTML=d.lessons.map((l,i)=>`
+    <div class="lsb-item ${i===idx?'cur':i<idx?'done':''}" onclick="loadLecture('${tid}',${i})">
+      <div class="lsb-dot"></div>${l}
+    </div>`).join('');
+  const key=`${tid}_${idx}`;
+  const lc=LECTURE_CONTENT[key];
+  const body=lc?lc.body:`<p style="color:var(--ink3);line-height:1.8">Full lecture notes for <em>${d.lessons[idx]}</em> are being written. Follow the roadmap sequence to build up to this topic — each prior lesson adds the context you need here.</p>`;
+  const m=document.getElementById('lMain'); if(!m) return;
+  m.innerHTML=`
+    <div class="lecture-crumb">
+      <span class="crumb-link" onclick="showPage('contents')">${d.track}</span> &rsaquo;
+      <span class="crumb-link" onclick="showPage('contents');setTimeout(()=>selTopic('${tid}'),50)">${d.title}</span> &rsaquo;
+      <span class="crumb-cur">${d.lessons[idx]}</span>
+    </div>
+    <div class="lecture-title">${d.lessons[idx]}</div>
+    <div class="lecture-meta">
+      <span>Lesson ${idx+1} of ${d.lessons.length}</span>
+      <span>${d.level}</span>
+      <span>${d.track}</span>
+    </div>
+    <div class="lecture-body">${body}</div>
+    <div class="lecture-nav">
+      <button class="lecture-nav-btn" onclick="loadLecture('${tid}',${idx-1})" ${idx>0?'':'disabled'}>← Previous</button>
+      <button class="lecture-nav-btn" onclick="showPage('quiz')" style="border-color:var(--g-mid);color:var(--green)">Take quiz</button>
+      <button class="lecture-nav-btn" onclick="loadLecture('${tid}',${idx+1})" ${idx<d.lessons.length-1?'':'disabled'}>Next →</button>
+    </div>`;
+}
+
+/* ── QUIZ ── */
+let qInit=false, curQTrack='all', qQs=[], qIdx=0, qScore=0, qAnswered=false;
+const QB={
+  all:[
+    {q:'What is the time complexity of binary search on a sorted array?',opts:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,exp:'Binary search halves the search space each step — giving log₂(n) steps.'},
+    {q:'Which data structure uses LIFO (Last In, First Out) ordering?',opts:['Queue','Linked List','Stack','Heap'],a:2,exp:'A stack pushes and pops from the same end. Call stacks and undo/redo are classic uses.'},
+    {q:'CAP theorem states a distributed system can guarantee at most how many of its three properties simultaneously?',opts:['All three','Two','One','None'],a:1,exp:'Consistency, Availability, Partition Tolerance — under a network partition you must choose between C and A.'},
+    {q:'What does HTTP/2 introduce over HTTP/1.1?',opts:['Encryption','Multiplexing over a single connection','WebSockets','JSON support'],a:1,exp:'HTTP/2 multiplexes requests over one TCP connection, eliminating HTTP-layer head-of-line blocking.'},
+    {q:'Which normal form eliminates transitive functional dependencies?',opts:['1NF','2NF','3NF','BCNF'],a:2,exp:'3NF: non-key attributes must depend only on the primary key, not on other non-key attributes.'},
+    {q:'In Apache Kafka, what is a Consumer Group primarily used for?',opts:['Encrypting messages','Replicating partitions','Sharing topic consumption across multiple consumers','Compacting log segments'],a:2,exp:'Consumer groups allow multiple consumers to share a topic\'s partitions — each partition consumed by exactly one group member.'},
+    {q:'Which consensus algorithm does Kubernetes\' etcd use?',opts:['Paxos','PBFT','Raft','Zab'],a:2,exp:'etcd uses Raft. Kubernetes relies on etcd as its distributed key-value store for all cluster state.'},
+    {q:'The "vanishing gradient" problem refers to what?',opts:['Gradients becoming too large','Gradients approaching zero in deep networks, making early layers learn very slowly','Overfitting due to too many parameters','Loss function diverging'],a:1,exp:'In deep networks, small gradient values compound through backprop — layers far from the output get near-zero gradients.'}
+  ],
+  se:[
+    {q:'What does the Single Responsibility Principle state?',opts:['A class should have one method','A class should have only one reason to change','Services must be stateless','Functions should be pure'],a:1,exp:'SRP: a class/module should have only one reason to change — keeping responsibilities separate reduces coupling.'},
+    {q:'Which sorting algorithm has the best average-case time complexity with excellent cache performance?',opts:['Bubble Sort','Merge Sort','Quick Sort','Insertion Sort'],a:2,exp:'Quick Sort averages O(n log n) with great cache locality. Merge Sort is also O(n log n) but uses O(n) extra space.'},
+    {q:'What problem does a database index primarily solve?',opts:['Enforcing ACID','Speeding up reads at the cost of write overhead','Normalizing table structure','Preventing SQL injection'],a:1,exp:'A B-tree index lets the DB find matching rows without a full table scan — trading write overhead for dramatically faster reads.'}
+  ],
+  integration:[
+    {q:'Event Sourcing stores state as what?',opts:['Current row values in a table','An immutable log of events replayed to reconstruct state','A serialized object in Redis','A snapshot file on disk'],a:1,exp:'Event Sourcing persists an append-only event log. You replay events to reconstruct any past or current state.'},
+    {q:'In Kafka, consumer group offsets track what?',opts:['Which broker is leader','Which messages the group has processed','Partition replication state','Message encryption keys'],a:1,exp:'Kafka persists the offset per partition per consumer group — this is where reading resumes after a restart or failure.'},
+    {q:'The Saga pattern addresses which distributed systems problem?',opts:['API versioning','Distributed transactions without two-phase commit','Service discovery','Load balancing'],a:1,exp:'Sagas coordinate multi-service workflows as local transactions with compensating rollbacks — avoiding the complexity and failure modes of 2PC.'}
+  ],
+  cloud:[
+    {q:'What is the primary purpose of a Kubernetes liveness probe?',opts:['Load balancing traffic','Telling Kubernetes to restart an unhealthy container','Scaling pods horizontally','Exposing Prometheus metrics'],a:1,exp:'Liveness probes periodically check if a container is still healthy. Failed probes trigger a container restart.'},
+    {q:'What does `terraform apply` do when run without a prior `terraform plan`?',opts:['Fails with an error','Runs plan internally, shows the diff, then prompts for confirmation','Applies immediately without confirmation','Only validates syntax'],a:1,exp:'`terraform apply` runs a plan internally and shows you what will change before asking for confirmation.'},
+    {q:'In SRE, what is an error budget?',opts:['The cloud provider\'s cost allowance','100% minus your SLO — the acceptable amount of unreliability','A Prometheus alerting threshold','A spending limit on infrastructure'],a:1,exp:'Error budget = 100% − SLO. If your SLO is 99.9%, your error budget is 0.1% downtime. When exhausted, new feature launches pause.'}
+  ],
+  ai:[
+    {q:'What does backpropagation compute?',opts:['Forward pass predictions','Gradients of the loss with respect to all parameters','The optimal learning rate','Feature importance scores'],a:1,exp:'Backprop applies the chain rule to efficiently compute ∂L/∂w for every weight — enabling gradient descent.'},
+    {q:'How does BERT differ architecturally from GPT?',opts:['BERT uses convolutional layers','BERT is encoder-only (bidirectional); GPT is decoder-only (causal)','BERT uses more parameters','GPT uses bidirectional attention'],a:1,exp:'BERT attends to all tokens simultaneously — good for understanding. GPT is causal (left-to-right) — better for generation.'},
+    {q:'What is a Feature Store in MLOps?',opts:['A GPU cluster for training','A centralized repository for computed features shared across models','Storage for trained model weights','A model monitoring dashboard'],a:1,exp:'Feature stores (e.g., Feast) serve precomputed features consistently to both training and serving, preventing training-serving skew.'}
+  ],
+  security:[
+    {q:'Which HTTP header controls what content sources a browser may load, helping prevent XSS?',opts:['X-Frame-Options','Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options'],a:2,exp:'CSP lets you whitelist content sources. Browsers refuse scripts not from approved origins.'},
+    {q:'What is the purpose of a Refresh Token in OAuth 2.0?',opts:['Authenticate the user initially','Obtain a new Access Token silently when it expires','Encrypt the authorization code','Sign JWT payloads'],a:1,exp:'Access tokens are short-lived. Refresh tokens allow clients to get new access tokens without re-login, reducing exposure windows.'},
+    {q:'What does "forward secrecy" mean in TLS?',opts:['Encrypting future sessions with the same key','Each session uses an ephemeral key — past sessions stay safe if long-term keys are later compromised','Certificates auto-renewing before expiry','Blocking TLS downgrade attacks'],a:1,exp:'ECDHE generates a fresh session key each time. Even if the server\'s private key leaks later, recorded past sessions cannot be decrypted.'}
+  ]
+};
+
+function selQuizTrack(t,btn){
+  curQTrack=t;
+  document.querySelectorAll('.qts-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  startQuiz();
+}
+function initQuiz(){qInit=true;startQuiz();}
+function startQuiz(){
+  const bank=QB[curQTrack]||QB.all;
+  qQs=[...bank].sort(()=>Math.random()-.5).slice(0,Math.min(8,bank.length));
+  qIdx=0;qScore=0;qAnswered=false;
+  renderQ();
+}
+function renderQ(){
+  if(qIdx>=qQs.length){showResult();return;}
+  qAnswered=false;
+  const q=qQs[qIdx],tot=qQs.length;
+  document.getElementById('quizCard').innerHTML=`
+    <div class="qp-row">
+      <span class="qp-nums">${qIdx+1} / ${tot}</span>
+      <div class="qp-bar"><div class="qp-fill" style="width:${(qIdx/tot)*100}%"></div></div>
+    </div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qFb"></div>
+    <button class="quiz-next" id="qNext" onclick="nextQ()">Next question</button>`;
+}
+function answer(idx){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=qQs[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  document.querySelectorAll('.quiz-opt')[q.a].classList.add('correct');
+  const fb=document.getElementById('qFb');
+  if(idx===q.a){qScore++;fb.textContent='Correct — '+q.exp;fb.className='quiz-fb show ok';}
+  else{document.querySelectorAll('.quiz-opt')[idx].classList.add('wrong');fb.textContent='Not quite — '+q.exp;fb.className='quiz-fb show no';}
+  document.getElementById('qNext').className='quiz-next show';
+}
+function nextQ(){qIdx++;renderQ();}
+function showResult(){
+  const tot=qQs.length,pct=Math.round((qScore/tot)*100);
+  const msg=pct>=80?'Excellent work.':pct>=60?'Good — review a few topics.':'Keep at it — depth takes time.';
+  document.getElementById('quizCard').innerHTML=`
+    <div class="quiz-result">
+      <div class="qr-score">${qScore}/${tot}</div>
+      <div class="qr-msg">${pct}% &nbsp;·&nbsp; ${msg}</div>
+      <button class="btn btn-dark" onclick="startQuiz()">Try again</button>
+    </div>`;
+}
+
+/* ── FADE IN ── */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.06});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
